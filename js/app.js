@@ -602,6 +602,15 @@ async function cargarTodasLasNoticias(){
 
         pendientes.map(async edicionLista => {
 
+            // Si ya está cargada (en la vista previa, la edición
+            // publicada ahora mismo), no se vuelve a pedir: su
+            // archivo en data/ediciones/ todavía no existe
+            if(datosEdicionesCargadas[edicionLista.id]){
+
+                return datosEdicionesCargadas[edicionLista.id];
+
+            }
+
             try{
 
                 return await pedirJSON(
