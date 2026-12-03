@@ -2257,6 +2257,9 @@ a.pie-enlace:hover{
     align-items:center;
     justify-content:center;
     background:rgba(6,10,28,.97);
+    overflow:hidden;
+    touch-action:none;
+    overscroll-behavior:contain;
 }
 
 .lightbox.visible{
@@ -2280,6 +2283,33 @@ a.pie-enlace:hover{
     object-fit:contain;
     border-radius:8px;
     transition:opacity .2s;
+    transform-origin:center center;
+    will-change:transform;
+    cursor:zoom-in;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-user-drag:none;
+    -webkit-touch-callout:none;
+}
+
+.lightbox-img.animando{
+    transition:opacity .2s, transform .25s ease;
+}
+
+.lightbox.ampliada .lightbox-img{
+    cursor:grab;
+}
+
+/* Con la foto ampliada, las flechas y el contador se apartan */
+.lightbox-flecha,
+.contador-galeria{
+    transition:opacity .2s, background-color .15s;
+}
+
+.lightbox.ampliada .lightbox-flecha,
+.lightbox.ampliada .contador-galeria{
+    opacity:0;
+    pointer-events:none;
 }
 
 .lightbox-marco.cargando .lightbox-img{
