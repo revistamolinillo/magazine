@@ -5,7 +5,7 @@
 
 function renderRevista(){
 
-    if(noticias.length === 0 && podcasts.length === 0){
+    if(noticias.length === 0 && podcastsAcumulados().length === 0){
 
         return `
 
@@ -264,12 +264,49 @@ function renderArticuloLista(noticia){
 
 
 // -------------------------------------------------------
-// PODCASTS DE ESTA EDICIÓN
+// PODCASTS DE ESTA EDICIÓN (Y DE LAS ANTERIORES)
 // -------------------------------------------------------
+// Los podcasts se acumulan: en cada edición salen primero
+// los suyos y después los de las ediciones anteriores (nunca
+// los de ediciones posteriores, por si se lee una antigua
+// desde la hemeroteca).
+
+function podcastsAcumulados(){
+
+    const numeroLeyendo = Number(numeroEdicion(idEdicionLeyendo)) || Infinity;
+
+    const deEsta = new Set(podcasts.map(p => String(p.ID)));
+
+    const anteriores = todosLosPodcasts
+
+        .filter(p => {
+
+            if(deEsta.has(String(p.ID))) return false;
+
+            const numero = Number(numeroEdicion(p.Edicion));
+
+            return numero && numero < numeroLeyendo;
+
+        })
+
+        // De la edición más reciente a la más antigua
+        .sort((a, b) =>
+            (Number(numeroEdicion(b.Edicion)) - Number(numeroEdicion(a.Edicion))) ||
+            (ordenDe(a) - ordenDe(b))
+        );
+
+    return podcasts.concat(anteriores);
+
+}
+
 
 function renderPodcastsEdicion(){
 
-    if(podcasts.length === 0) return "";
+    const lista = podcastsAcumulados();
+
+    if(lista.length === 0) return "";
+
+    const hayAnteriores = lista.length > podcasts.length;
 
     return `
 
@@ -277,12 +314,16 @@ function renderPodcastsEdicion(){
 
             ${cabeceraBloque(
                 "Podcasts",
-                "Los episodios de esta edición"
+                podcasts.length === 0
+                    ? "Episodios de ediciones anteriores"
+                    : hayAnteriores
+                        ? "Los episodios de esta edición y de las anteriores"
+                        : "Los episodios de esta edición"
             )}
 
             <div class="episodios-tira">
 
-                ${podcasts.map(podcast => `
+                ${lista.map(podcast => `
 
                     <a
                         class="episodio-mini"
