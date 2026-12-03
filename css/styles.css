@@ -1458,6 +1458,8 @@ mark{
     display:flex;
     flex-direction:column;
     justify-content:space-between;
+    min-width:0;
+    overflow:hidden;
     gap:2.75rem;
     min-height:11rem;
     padding:1.3rem;
@@ -1483,12 +1485,22 @@ mark{
     transform:rotate(90deg);
 }
 
+.tile-seccion-texto{
+    min-width:0;
+    max-width:100%;
+}
+
 .tile-seccion-texto strong,
 .tile-seccion-texto small{
     display:block;
 }
 
+/* Las palabras largas (Internacionalización) se parten con guion
+   en vez de salirse del cuadro */
 .tile-seccion-texto strong{
+    overflow-wrap:break-word;
+    -webkit-hyphens:auto;
+    hyphens:auto;
     font-size:1.5rem;
     line-height:1.15;
     letter-spacing:-.02em;
@@ -1524,7 +1536,7 @@ mark{
     }
 
     .tile-seccion-texto strong{
-        font-size:1.2rem;
+        font-size:clamp(1.02rem, 4.4vw, 1.2rem);
     }
 
 }
