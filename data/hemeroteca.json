@@ -1,5 +1,13 @@
 [
   {
+    "id": "E000003",
+    "curso": "2026/2027",
+    "nombre": "Noviembre",
+    "fecha": "2026-12-03T17:17:21.802Z",
+    "imagen": "1ft1yYq_vMmb7ImVuza8IMTM4ChKWLkVe",
+    "articulos": 10
+  },
+  {
     "id": "E000002",
     "curso": "2026/2027",
     "nombre": "Octubre",
